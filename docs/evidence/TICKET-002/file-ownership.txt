@@ -1,0 +1,5 @@
+total 55M
+-rw-r--r-- 1 fin_ana fin_ana 54M Dec 27 11:00 fill.test
+drwx------ 2 root    root    16K Dec 27 10:59 lost+found
+-rw-r--r-- 1 fin_ana fin_ana   0 Dec 27 11:01 should-fail.test
+-rw-r--r-- 1 fin_ana fin_ana   0 Dec 27 11:03 user-write.test
