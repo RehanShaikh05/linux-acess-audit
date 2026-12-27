@@ -1,4 +1,3 @@
-
 #!/usr/bin/env bash
 
 # Linux Access Audit
@@ -7,7 +6,15 @@
 
 set -Eeuo pipefail
 
-trap 'status=$?; echo "ERROR: Audit collection failed (status $status)." >&2; exit 2' ERR
+# Invoked indirectly by the ERR trap.
+# shellcheck disable=SC2329
+audit_error() {
+    local rc=$1
+    printf "ERROR: Audit collection failed (status %s).\n" "$rc" >&2
+    exit 2
+}
+
+trap 'audit_error "$?"' ERR
 
 LOCK_FILE="/tmp/linux-access-audit.lock"
 exec 200>"$LOCK_FILE"
