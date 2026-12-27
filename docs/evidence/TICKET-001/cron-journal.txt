@@ -1,0 +1,33 @@
+Dec 27 10:41:01 ip-172-31-2-58 CRON[5024]: pam_unix(cron:session): session opened for user fin_ana(uid=1001) by fin_ana(uid=0)
+Dec 27 10:41:01 ip-172-31-2-58 CRON[5026]: (fin_ana) CMD (/bin/date >> /home/fin_ana/cron-test/cron.log 2>&1)
+Dec 27 10:41:01 ip-172-31-2-58 CRON[5024]: pam_unix(cron:session): session closed for user fin_ana
+Dec 27 10:42:01 ip-172-31-2-58 CRON[5031]: pam_unix(cron:session): session opened for user fin_ana(uid=1001) by fin_ana(uid=0)
+Dec 27 10:42:01 ip-172-31-2-58 CRON[5033]: (fin_ana) CMD (/bin/date >> /home/fin_ana/cron-test/cron.log 2>&1)
+Dec 27 10:42:01 ip-172-31-2-58 CRON[5031]: pam_unix(cron:session): session closed for user fin_ana
+Dec 27 10:43:01 ip-172-31-2-58 CRON[5043]: pam_unix(cron:session): session opened for user fin_ana(uid=1001) by fin_ana(uid=0)
+Dec 27 10:43:01 ip-172-31-2-58 CRON[5045]: (fin_ana) CMD (/bin/date >> /home/fin_ana/cron-test/cron.log 2>&1)
+Dec 27 10:43:01 ip-172-31-2-58 CRON[5043]: pam_unix(cron:session): session closed for user fin_ana
+Dec 27 10:44:01 ip-172-31-2-58 CRON[5061]: pam_unix(cron:session): session opened for user fin_ana(uid=1001) by fin_ana(uid=0)
+Dec 27 10:44:01 ip-172-31-2-58 CRON[5063]: (fin_ana) CMD (/bin/date >> /home/fin_ana/cron-test/cron.log 2>&1)
+Dec 27 10:44:01 ip-172-31-2-58 CRON[5061]: pam_unix(cron:session): session closed for user fin_ana
+Dec 27 10:45:01 ip-172-31-2-58 CRON[5088]: pam_unix(cron:account): account fin_ana has expired (account expired)
+Dec 27 10:45:01 ip-172-31-2-58 CRON[5088]: Authentication failure
+Dec 27 10:45:01 ip-172-31-2-58 cron[5088]: Authentication failure
+Dec 27 10:46:01 ip-172-31-2-58 CRON[5095]: pam_unix(cron:account): account fin_ana has expired (account expired)
+Dec 27 10:46:01 ip-172-31-2-58 CRON[5095]: Authentication failure
+Dec 27 10:46:01 ip-172-31-2-58 cron[5095]: Authentication failure
+Dec 27 10:47:01 ip-172-31-2-58 CRON[5098]: pam_unix(cron:account): account fin_ana has expired (account expired)
+Dec 27 10:47:01 ip-172-31-2-58 CRON[5098]: Authentication failure
+Dec 27 10:47:01 ip-172-31-2-58 cron[5098]: Authentication failure
+Dec 27 10:48:01 ip-172-31-2-58 CRON[5114]: pam_unix(cron:account): account fin_ana has expired (account expired)
+Dec 27 10:48:01 ip-172-31-2-58 CRON[5114]: Authentication failure
+Dec 27 10:48:01 ip-172-31-2-58 cron[5114]: Authentication failure
+Dec 27 10:49:01 ip-172-31-2-58 CRON[5116]: pam_unix(cron:account): account fin_ana has expired (account expired)
+Dec 27 10:49:01 ip-172-31-2-58 CRON[5116]: Authentication failure
+Dec 27 10:49:01 ip-172-31-2-58 cron[5116]: Authentication failure
+Dec 27 10:50:01 ip-172-31-2-58 CRON[5137]: pam_unix(cron:session): session opened for user fin_ana(uid=1001) by fin_ana(uid=0)
+Dec 27 10:50:01 ip-172-31-2-58 CRON[5139]: (fin_ana) CMD (/bin/date >> /home/fin_ana/cron-test/cron.log 2>&1)
+Dec 27 10:50:01 ip-172-31-2-58 CRON[5137]: pam_unix(cron:session): session closed for user fin_ana
+Dec 27 10:51:01 ip-172-31-2-58 CRON[5147]: pam_unix(cron:session): session opened for user fin_ana(uid=1001) by fin_ana(uid=0)
+Dec 27 10:51:01 ip-172-31-2-58 CRON[5151]: (fin_ana) CMD (/bin/date >> /home/fin_ana/cron-test/cron.log 2>&1)
+Dec 27 10:51:01 ip-172-31-2-58 CRON[5147]: pam_unix(cron:session): session closed for user fin_ana
