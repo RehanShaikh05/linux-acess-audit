@@ -5,7 +5,17 @@
 # Read-only security inventory of HELPER.
 # Run from APP.
 
-set -u
+set -Eeuo pipefail
+
+trap 'status=$?; echo "ERROR: Audit collection failed (status $status)." >&2; exit 2' ERR
+
+LOCK_FILE="/tmp/linux-access-audit.lock"
+exec 200>"$LOCK_FILE"
+
+if ! flock -n 200; then
+    echo "ERROR: Another audit is already running."
+    exit 11
+fi
 
 HELPER="ubuntu@172.31.2.58"
 SSH_KEY="$HOME/.ssh/app_to_helper"
@@ -16,10 +26,13 @@ if [[ ! -f "$SSH_KEY" ]]; then
 fi
 
 remote() {
-    ssh -i "$SSH_KEY" \
+    if ! ssh -i "$SSH_KEY" \
         -o BatchMode=yes \
         -o ConnectTimeout=10 \
-        "$HELPER" "$1"
+        "$HELPER" "$1"; then
+        echo "ERROR: Remote command failed: $1" >&2
+        return 1
+    fi
 }
 
 echo "======================================"
@@ -47,7 +60,7 @@ echo "Remote sudo: OK"
 echo
 echo "3. PROJECT ACCOUNTS"
 
-remote "getent passwd | grep -E '^(fin_[^:]*|eng_[^:]*|ops_[^:]*|leaver):' || true"
+remote "getent passwd | grep -E '^(fin_[^:]*|eng_[^:]*|ops_[^:]*|leaver):' || test \$? -eq 1"
 
 echo
 echo "4. DEPARTMENT GROUPS"
@@ -62,7 +75,7 @@ remote "getent group sudo"
 echo
 echo "6. ACTIVE SUDO RULES"
 
-remote "sudo -n grep -nEv '^[[:space:]]*(#|$)' /etc/sudoers /etc/sudoers.d/* 2>/dev/null || true"
+remote "sudo -n bash -c 'grep -nEv \"^[[:space:]]*(#|$)\" /etc/sudoers; find /etc/sudoers.d -maxdepth 1 -type f -exec grep -nEv \"^[[:space:]]*(#|$)\" {} +'"
 
 echo
 echo "7. SHARED FOLDER PERMISSIONS"
@@ -72,12 +85,12 @@ remote "sudo -n ls -ld /srv/shared/finance /srv/shared/engineering /srv/shared/o
 echo
 echo "8. WORLD-WRITABLE FILES (PROJECT AREAS)"
 
-remote "sudo -n find /srv/shared /home -xdev -type f -perm -0002 -print 2>/dev/null || true"
+remote "sudo -n find /srv/shared /home -xdev -type f -perm -0002 -print"
 
 echo
 echo "9. SSH PRIVATE KEY PERMISSIONS"
 
-remote "sudo -n find /home -path '*/.ssh/*' -type f ! -name '*.pub' -printf '%m %u:%g %p\n' 2>/dev/null || true"
+remote "sudo -n find /home -type f \( -name 'id_*' -o -name '*_rsa' -o -name '*_ed25519' -o -name '*_ecdsa' \) ! -name '*.pub' -printf '%m %u:%g %p\n'"
 
 echo
 echo "10. SUDO CONFIGURATION VALIDATION"

@@ -54,6 +54,59 @@ class AuditTests(unittest.TestCase):
 
         self.assertEqual(result, 2)
 
+    def test_main_success_with_no_findings(self):
+        approved_config = {
+            "approved_users": ["fin_ana"],
+            "approved_groups": {
+                "finance": ["fin_ana"],
+                "engineering": [],
+                "operations": []
+            },
+            "approved_sudo_users": ["ubuntu"],
+            "protected_accounts": ["root", "ubuntu"]
+        }
+
+        check_output = (
+            "3. PROJECT ACCOUNTS\n"
+            "fin_ana:x:1001:1004::/home/fin_ana:/bin/bash\n"
+            "4. DEPARTMENT GROUPS\n"
+            "finance:x:1001:fin_ana\n"
+            "engineering:x:1002:\n"
+            "operations:x:1003:\n"
+            "5. SUDO GROUP MEMBERS\n"
+            "sudo:x:27:ubuntu\n"
+            "8. WORLD-WRITABLE FILES (PROJECT AREAS)\n"
+            "10. SUDO CONFIGURATION VALIDATION\n"
+            "AUDIT DATA COLLECTION COMPLETE\n"
+        )
+
+        with TemporaryDirectory() as directory:
+            config = Path(directory) / "approved_access.json"
+            config.write_text(
+                json.dumps(approved_config),
+                encoding="utf-8"
+            )
+
+            check_script = Path(directory) / "check.sh"
+            check_script.write_text(
+                "#!/bin/bash\n",
+                encoding="utf-8"
+            )
+
+            with patch.object(audit, "CONFIG_FILE", config), \
+                 patch.object(audit, "CHECK_SCRIPT", check_script), \
+                 patch.object(audit.subprocess, "run") as mock_run:
+
+                mock_run.return_value.returncode = 0
+                mock_run.return_value.stdout = check_output
+                mock_run.return_value.stderr = ""
+
+                with redirect_stdout(StringIO()):
+                    result = audit.main()
+
+        self.assertEqual(result, 0)
+
+
     def test_main_fails_when_config_invalid(self):
         with TemporaryDirectory() as directory:
             config = Path(directory) / "approved_access.json"
