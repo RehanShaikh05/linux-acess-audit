@@ -1,0 +1,39 @@
+{
+  "project": "Linux Access Audit",
+  "server": "helper",
+  "approved_users": [
+    "fin_ana",
+    "fin_rahul",
+    "fin_maya",
+    "eng_aarav",
+    "eng_isha",
+    "eng_noah",
+    "ops_priya",
+    "ops_omar",
+    "ops_liam"
+  ],
+  "approved_groups": {
+    "finance": [
+      "fin_ana",
+      "fin_rahul",
+      "fin_maya"
+    ],
+    "engineering": [
+      "eng_aarav",
+      "eng_isha",
+      "eng_noah"
+    ],
+    "operations": [
+      "ops_priya",
+      "ops_omar",
+      "ops_liam"
+    ]
+  },
+  "approved_sudo_users": [
+    "ubuntu"
+  ],
+  "protected_accounts": [
+    "root",
+    "ubuntu"
+  ]
+}
