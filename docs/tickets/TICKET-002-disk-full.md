@@ -1,7 +1,7 @@
 # TICKET-002: Disk Capacity Exhaustion
 
 Classification: Internal
-Status: Reproduced; isolated lab disk pending cleanup
+Status: Resolved; isolated lab filesystem unmounted
 Date: 2026-12-27
 Affected host: HELPER (172.31.2.58)
 
@@ -29,11 +29,14 @@ The real root filesystem was not filled.
 The simulation was confined to a 64 MiB disk image.
 
 ## Remediation
-Pending controlled cleanup of the isolated lab filesystem.
+Unmounted /mnt/audit-lab after capturing evidence.
+The real root filesystem remains healthy at 35% usage.
+The disk image and test files are preserved for audit purposes.
 
 ## Prevention
 Monitor filesystem capacity, establish usage alerts,
 and apply appropriate quotas and retention policies.
 
 ## Result
-Fault reproduced. Remediation and cleanup pending.
+Fault reproduced, evidence preserved, and isolated filesystem
+successfully unmounted. Real root filesystem unaffected.
