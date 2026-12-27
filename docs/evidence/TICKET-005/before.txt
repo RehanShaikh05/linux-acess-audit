@@ -1,0 +1,13 @@
+Fault 5 - Before fault injection
+Host: APP (172.31.13.23)
+Expected files server: HELPER (172.31.2.58)
+
+Hostname: files.lab.test
+Existing /etc/hosts entry: None
+Current hostname resolution: Does not resolve
+
+Backup:
+ /etc/hosts.pre-fault5.bak
+
+Backup verification:
+cmp confirmed original and backup are identical.

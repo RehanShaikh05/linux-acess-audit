@@ -1,0 +1,17 @@
+Fault 5 - After fault injection
+Host: APP (172.31.13.23)
+
+Expected files server:
+HELPER (172.31.2.58)
+
+Incorrect /etc/hosts entry:
+172.31.13.23 files.lab.test
+
+Observed resolution:
+172.31.13.23 files.lab.test
+
+Result:
+files.lab.test incorrectly resolves to APP instead of HELPER.
+
+Impact:
+Applications using files.lab.test may connect to the wrong server.

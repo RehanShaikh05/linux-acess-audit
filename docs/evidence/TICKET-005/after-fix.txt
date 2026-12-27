@@ -1,0 +1,32 @@
+Fault 5 - After remediation
+Host: APP (172.31.13.23)
+
+Correct /etc/hosts entry:
+172.31.2.58 files.lab.test
+
+Hostname resolution:
+172.31.2.58 files.lab.test
+
+SSH verification:
+Command connected to ubuntu@files.lab.test using:
+HostKeyAlias=172.31.2.58
+
+Observed remote hostname:
+ip-172-31-2-58
+
+Backup:
+ /etc/hosts.pre-fault5.bak
+
+Backup preserved:
+Yes
+
+Remediation:
+1. Removed the incorrect APP mapping.
+2. Added the correct HELPER mapping.
+3. Verified hostname resolution using getent.
+4. Verified SSH connectivity through files.lab.test.
+5. Preserved SSH host-key verification.
+
+Result:
+files.lab.test correctly resolves to HELPER.
+Remote SSH connectivity is successful.
