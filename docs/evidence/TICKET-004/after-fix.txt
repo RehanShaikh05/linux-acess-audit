@@ -1,0 +1,23 @@
+Fault 4 - After remediation
+Host: HELPER (172.31.2.58)
+Source: APP (172.31.13.23)
+
+Fault injected:
+iptables -I INPUT 1 -s 172.31.13.23 -p tcp --dport 22 -j REJECT
+
+Observed failure from APP:
+ssh: connect to host 172.31.2.58 port 22: Connection refused
+
+Remediation:
+Removed the exact temporary firewall rule using iptables -D.
+
+Final INPUT firewall policy: ACCEPT
+Final INPUT firewall rules: None
+
+APP to HELPER SSH test after remediation:
+Successful
+Expected hostname: ip-172-31-2-58
+
+Recovery:
+Direct Windows to HELPER SSH session remained available.
+Firewall rule was temporary and was not persisted.

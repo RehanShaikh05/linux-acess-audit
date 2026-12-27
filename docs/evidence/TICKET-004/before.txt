@@ -1,0 +1,10 @@
+Fault 4 - Before fault injection
+Host: HELPER (172.31.2.58)
+Source: APP (172.31.13.23)
+
+INPUT firewall policy: ACCEPT
+INPUT firewall rules: None
+
+APP to HELPER SSH test:
+Successful
+Expected hostname: ip-172-31-2-58
