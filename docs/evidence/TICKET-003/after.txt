@@ -1,0 +1,16 @@
+Fault 3 - After fault injection
+Host: HELPER (172.31.2.58)
+
+Finance folder:
+drwxrwsrwx 2 root finance 4096 /srv/shared/finance
+
+Leaver account:
+uid=1004(leaver) gid=1007(leaver) groups=1007(leaver),27(sudo),1001(finance)
+
+Sudo group:
+sudo:x:27:ubuntu,leaver
+
+Findings:
+1. Finance folder is accessible to all local users.
+2. Unapproved account leaver has sudo privileges.
+3. Unapproved account leaver remains a finance group member.

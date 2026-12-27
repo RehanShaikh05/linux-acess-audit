@@ -1,0 +1,25 @@
+Fault 3 - After remediation
+Host: HELPER (172.31.2.58)
+
+Finance folder:
+drwxrws--- 2 root finance 4096 /srv/shared/finance
+
+Leaver account:
+uid=1004(leaver) gid=1007(leaver) groups=1007(leaver)
+
+Sudo group:
+sudo:x:27:ubuntu
+
+Password status:
+leaver L
+
+Remediation:
+1. Restored finance folder permissions to 2770.
+2. Removed leaver from sudo.
+3. Removed leaver from finance.
+4. Locked leaver account using usermod -L.
+5. Preserved ubuntu sudo membership.
+6. Account and files were not deleted.
+
+Result:
+All three access issues corrected and verified.

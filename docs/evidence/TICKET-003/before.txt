@@ -1,0 +1,11 @@
+Fault 3 - Before state
+Host: HELPER (172.31.2.58)
+
+Finance folder:
+drwxrws--- 2 root finance 4096 /srv/shared/finance
+
+Leaver account:
+uid=1004(leaver) gid=1007(leaver) groups=1007(leaver),1001(finance)
+
+Sudo group:
+sudo:x:27:ubuntu
