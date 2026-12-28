@@ -208,7 +208,7 @@ create_backup() {
             passwd -S \"\$user\"
         done < \"\$destination/project-passwd.txt\" > \"\$destination/project-account-status.txt\"
 
-        getent group finance engineering operations sudo > \"\$destination/project-groups.txt\"
+        getent group finance engineering operations sudo admin > \"\$destination/project-groups.txt\"
 
         for folder in finance engineering operations; do
             stat -c \"%n %U %G %a\" \"/srv/shared/\$folder\"
@@ -216,7 +216,7 @@ create_backup() {
 
         test \"\$(wc -l < \"\$destination/project-passwd.txt\")\" -eq 10
         test \"\$(wc -l < \"\$destination/project-account-status.txt\")\" -eq 10
-        test -s \"\$destination/project-groups.txt\"
+        test \"\$(wc -l < \"\$destination/project-groups.txt\")\" -eq 5
         test \"\$(wc -l < \"\$destination/shared-folders.txt\")\" -eq 3
 
         chmod 600 \"\$destination/\"*.txt

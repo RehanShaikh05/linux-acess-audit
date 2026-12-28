@@ -100,4 +100,4 @@ Before enabling actual restoration:
 
 The backup baseline is validated, and the current HELPER configuration matches the captured account, group, and folder baseline.
 
-The rollback implementation remains in progress. No actual rollback operation was performed during this verification.
+Rollback backup validation and read-only comparison are implemented and tested. The script is restricted to dry-run mode. Actual restoration is not implemented, and no system changes were made during verification.

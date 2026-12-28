@@ -31,7 +31,7 @@ file permissions, and SSH access.
 5. Compare actual access with approved access.
 6. Generate a severity-ranked audit report.
 7. Safely remediate unauthorized access.
-8. Support rollback and recovery.
+8. Validate rollback backups and compare current access against saved baselines (dry-run only).
 
 ## Security Principles
 
